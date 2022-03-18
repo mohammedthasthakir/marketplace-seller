@@ -1,0 +1,8 @@
+{
+  "MODE": "dev",
+  "API_URL": "https://hustlenode.dev.betabasket.net",
+  "API_PREFIX": "/",
+  "SOCKET_URL": "https://messaging.dev.betabasket.net",
+  "DOMAINID": "hustlemessaging_dev",
+  "APP_KEY": "gdSDFGsDSSFwekjasfvASDFGAsdknasfdASDFniasvbkjasdvsdASDF"
+}

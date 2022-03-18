@@ -1,0 +1,173 @@
+@import "../../scss/mixins.scss";
+
+#hms-notification {
+  position: fixed;
+  top: 0;
+  right: 0;
+}
+
+.settings {
+  background: white;
+  padding: 20px;
+
+  .title {
+    font-size: 25px;
+  }
+}
+
+
+
+#tile {
+  &.aspect-ratio {
+    .tile-container {
+      .tile-frame {
+        @include aspectRatio(16, 9);
+        position: relative;
+
+        .thumbnail_reconnecting {
+          position: absolute;
+          top: 0px;
+          right: 0px;
+          bottom: 0px;
+          left: 0px;
+          color: white;
+        }
+      }
+    }
+  }
+
+  &:not(.aspect-ratio) {
+    height: 100%;
+
+    .tile-container {
+      height: 100%;
+
+      .tile-frame {
+        height: 100%;
+      }
+    }
+  }
+
+  .tile-container {
+    width: 100%;
+    background: black;
+
+    .tile-frame {
+      video {
+
+        // object-fit: cover;
+        &:fullscreen {
+          object-fit: contain;
+        }
+
+        &::-webkit-media-controls {
+          display: none !important;
+        }
+
+        &::-webkit-media-controls-enclosure {
+          display: none !important;
+        }
+
+        &.mirror {
+          transform: scaleX(-1);
+          transform-origin: center;
+          transform-style: preserve-3d;
+        }
+      }
+
+      .hide {
+        visibility: hidden;
+      }
+    }
+  }
+
+  .username {
+    text-transform: capitalize;
+  }
+}
+
+#localpeer {
+  .video-tile {
+    min-width: 260px;
+    max-width: 400px;
+  }
+}
+
+#remotepeer {
+  .video-tile {
+    min-width: 260px;
+    max-width: 400px;
+  }
+}
+
+
+
+#share-screen {
+  .share-screen-container {
+    width: 100%;
+    min-width: 260px;
+    max-width: 600px;
+    background: bisque;
+
+    .share-screen-frame {
+      @include aspectRatio(16, 9);
+
+      video {
+        object-fit: cover;
+
+        &:fullscreen {
+          object-fit: contain;
+        }
+
+        &::-webkit-media-controls {
+          display: none !important;
+        }
+
+        &::-webkit-media-controls-enclosure {
+          display: none !important;
+        }
+      }
+
+      .hide {
+        visibility: hidden;
+      }
+    }
+  }
+}
+
+.card_video {
+
+  // position: absolute;
+  .tile_container {
+    .tile_frame {
+      @include aspectRatio(16, 4);
+      height: 100vh;
+
+      .tilebot_video {}
+    }
+  }
+}
+
+.sub {
+
+
+  margin-right: 0.2rem;
+  padding: 0 0.2rem;
+
+  .tile_container {
+    .tile_frame {
+      @include aspectRatio(4, 2);
+      // height: 5vh;
+
+      min-width: 32vw;
+      max-width: 36vw;
+      margin-bottom: 0.4rem;
+      min-height: 162px;
+      border-radius: 20px;
+
+      .tilebot_video {
+        width: 100%;
+      }
+    }
+  }
+}
