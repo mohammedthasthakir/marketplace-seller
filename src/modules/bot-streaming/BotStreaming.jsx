@@ -35,7 +35,7 @@ export default function BotStreaming() {
         const payload = {
             access_key: config.APP_ACCESS_KEY, // App Access Key
             room_id: queryParams?.roomID || '621f67a67a9d04e28c60dcb2', // My room
-            user_id: currentUser?.id, // User ID assigned by you (different from 100ms' assigned id)
+            user_id: '1', // User ID assigned by you (different from 100ms' assigned id)
             role: config.ROLE, //trainer-role-8075 trainer-role-3996
             type: 'app',
             version: 2
@@ -58,17 +58,7 @@ export default function BotStreaming() {
                 userName: queryParams?.name || 'beam',
                 authToken: TOKEN,
                 metaData: JSON.stringify({
-                    userID: currentUser?.userID,
-                    level: queryParams?.level || 8,
-                    role: config.ROLE,
-                    isHandRaised: false,
-                    handRaisedTime: null,
-                    pinnedPeers: [],
-
-                    isInjured: false,
-                    friendsList: queryParams.friendsList || '[]',
-                    videoPrivacy: '',
-                    isInjuredInSession: false
+                    userID: currentUser?.userID
                 }),
                 settings: {
                     isAudioMuted: true,
