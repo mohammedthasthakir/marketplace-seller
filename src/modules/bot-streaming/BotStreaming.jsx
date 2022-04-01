@@ -20,7 +20,7 @@ export default function BotStreaming() {
     const [host, setHost] = useState(null)
     const [guests, setGuests] = useState([])
     const app_secret = config.APP_SECRET
-
+    //    let a=1
     useEffect(() => {
         onGeneratingTokenEndpoint()
     }, [])
