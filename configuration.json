@@ -1,0 +1,21 @@
+{
+  "MODE": "dev",
+  "API_URL": "https://hustlenode.dev.betabasket.net",
+  "API_PREFIX": "/",
+  "SOCKET_URL": "https://messaging.dev.betabasket.net",
+  "APP_ACCESS_KEY": "60e42ccdb470124296ec4e0a",
+  "APP_SECRET": "4kXFMnGIOxTKbyYdEDvGzTRSEFz2HZcstUDxeQY4_wByYWDYqjxoHwR3GI3wU77ngjMDt_0TI4vTeMNjry4ydevMn7CXgOgbXUmfeF0FeUuoxphJrKQa_74wNZr3su0_GUFWVP4bT_jz_4xtsVgKjRkK4W1BpUdaarr55ISG2cc=",
+  "DOMAINID": "hustlemessaging_dev",
+  "ROLE": "beam",
+  "HMS_ROLE_CONDITION": {
+    "skipRole": [
+      "beam"
+    ],
+    "bigScreenRole": "host",
+    "smallScreenRole": [
+      "influencer",
+      "player"
+    ]
+  },
+  "APP_KEY": "gdSDFGsDSSFwekjasfvASDFGAsdknasfdASDFniasvbkjasdvsdASDF"
+}

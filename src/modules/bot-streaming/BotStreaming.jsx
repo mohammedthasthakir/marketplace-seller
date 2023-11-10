@@ -22,6 +22,7 @@ export default function BotStreaming() {
     const app_secret = config.APP_SECRET
     //    let a=1
     useEffect(() => {
+        
         onGeneratingTokenEndpoint()
     }, [])
 
@@ -66,6 +67,7 @@ export default function BotStreaming() {
                 },
                 rememberDeviceSelection: true
             };
+            
             await hmsActions.join(joinConfig);
         } catch (error) {
             console.log(error);
@@ -84,6 +86,7 @@ export default function BotStreaming() {
     }, [peers])
 
     const onHandleUpdatePeers = () => {
+        
         let datas = []
         let isTrainerAvailable = false
         peers.forEach((peer) => {

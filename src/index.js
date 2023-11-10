@@ -6,20 +6,15 @@ import reportWebVitals from './reportWebVitals';
 import request from './shared/utils/request';
 const { PUBLIC_URL } = process.env;
 
-try {
-  request(`${PUBLIC_URL}`, `/configuration.json`)
-    .then((data) => {
-      console.log(data)
+
+
       ReactDOM.render(
         <React.StrictMode>
-          <App config={data} />
+          <App config={''} />
         </React.StrictMode>,
         document.getElementById('root')
       );
-    })
-} catch (error) {
-  console.log(error)
-}
+
 
 // If you want to start measuring performance in your app, pass a function
 // to log results (for example: reportWebVitals(console.log))
