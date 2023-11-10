@@ -17,7 +17,7 @@ function App() {
     "skipRole": [
       "beam"
     ],
-    "bigScreenRole": "trainer",
+    "bigScreenRole": "host",
     "smallScreenRole": [
       "influencer",
       "player"
