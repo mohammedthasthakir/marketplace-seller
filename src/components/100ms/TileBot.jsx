@@ -8,7 +8,7 @@ import {
 import styles from "./style.module.scss";
 
 
-const TileBot = ({ peerID, mirror, className, followRatio = true, type = 'NORMAL' }) => {
+const TileBot = ({ peerID, mirror, className, followRatio = true, type = 'NORMAL',portrait=false }) => {
     // if ([null, undefined].includes(followRatio)) followRatio = true;
     console.log('perid', peerID)
     const hmsActions = useHMSActions();
@@ -39,27 +39,35 @@ const TileBot = ({ peerID, mirror, className, followRatio = true, type = 'NORMAL
     // }, [videoTrack?.id, videoTrack?.enabled, hmsActions, inView]);
 
     return (
-        <div id={styles.tilebot} className={`fx-column fx-start-stretch fx-5 fx-grow fx-shrink ${type === 'MIN_SCREEN' ? styles.sub : styles.card_video}  `}>
-            <div className={`${styles['tile_container']}`}>
-                <div className={`${styles['tile_frame']} fx-column fx-start-stretch`}>
-                    <video
-                        ref={videoRef}
-                        autoPlay
-                        playsInline
-                        muted
-                        className={`${mirror ? styles.mirror : ""} ${styles.tilebot_video} `}
-                    >
-                    </video>
-                    <div className={`${styles.thumbnail_reconnecting} fx-column fx-center-center `}>
-                        {
-                            videoTrack?.degraded &&
-                            <span>Reconnecting ....</span>
-                        }
-                    </div>
-                </div>
+      <div
+        id={styles.tilebot}
+        className={`fx-column fx-start-stretch fx-5 fx-grow fx-shrink ${
+          type === "MIN_SCREEN" ? styles.sub : styles.card_video
+        }  `}
+      >
+        <div className={`${styles["tile_container"]}`}>
+          <div
+            className={`${styles["tile_frame"]} fx-column fx-start-stretch `}
+          >
+            <video
+              ref={videoRef}
+              autoPlay
+              playsInline
+              style={portrait ? {objectFit : "contain"} : {}}
+              muted
+              className={`${mirror ? styles.mirror : ""} ${
+                styles.tilebot_video
+              } `}
+            ></video>
+            <div
+              className={`${styles.thumbnail_reconnecting} fx-column fx-center-center `}
+            >
+              {videoTrack?.degraded && <span>Reconnecting ....</span>}
             </div>
+          </div>
         </div>
-        /* <div className={`fx-row fx-start-center fx-10`}>
+      </div>
+      /* <div className={`fx-row fx-start-center fx-10`}>
     <div className={`${styles.username}`}>{`${peer.name}`}</div>
     {
       peer.userData &&
@@ -68,7 +76,6 @@ const TileBot = ({ peerID, mirror, className, followRatio = true, type = 'NORMAL
       )
     }
   </div> */
-
     );
 };
 
