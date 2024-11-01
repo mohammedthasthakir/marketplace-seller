@@ -13,6 +13,7 @@ import GlobalContext from "../../shared/contexts/global";
 import jwt from "jsonwebtoken";
 import GuestTile from "./GuestTile";
 import HostTile from "./HostTile";
+import { APP_ACCESS_KEY, APP_SECRET, HMS_ROLE_CONDITION, ROLE } from "../../config/env";
 
 
 const queryParams = queryStringToJson(window.location.search);
@@ -28,7 +29,7 @@ export default function BotStreaming() {
   const [host, setHost] = useState(null);
   const [guests, setGuests] = useState([]);
   const [portrait, setPortrait] = useState(false);
-  const app_secret = config.APP_SECRET;
+  const app_secret = APP_SECRET;
   //    let a=1
   useEffect(() => {
     onGeneratingTokenEndpoint();
@@ -45,10 +46,10 @@ export default function BotStreaming() {
   const onGeneratingTokenEndpoint = async () => {
     // const onCreatingTokenEndpoint = () => {
     const payload = {
-      access_key: config.APP_ACCESS_KEY, // App Access Key
+      access_key: APP_ACCESS_KEY, // App Access Key
       room_id: queryParams?.roomID, // My room
       user_id: "1", // User ID assigned by you (different from 100ms' assigned id)
-      role: config.ROLE, //trainer-role-8075 trainer-role-3996
+      role: ROLE, //trainer-role-8075 trainer-role-3996
       type: "app",
       version: 2,
     };
@@ -69,12 +70,15 @@ export default function BotStreaming() {
   };
 
   const joinRoom = async () => {
+    console.log({role:queryParams?.name, token: TOKEN, userid: currentUser?.userID});
+    
     try {
       const joinConfig = {
         userName: queryParams?.name || "beam",
         authToken: TOKEN,
         metaData: JSON.stringify({
-          userID: currentUser?.userID,
+          userID: currentUser?.id,
+          role:'beam'
         }),
         settings: {
           isAudioMuted: true,
@@ -85,7 +89,7 @@ export default function BotStreaming() {
 
       await hmsActions.join(joinConfig);
     } catch (error) {
-      console.log(error);
+      console.log('romjoin',error);
     }
   };
 
@@ -104,14 +108,14 @@ export default function BotStreaming() {
     peers.forEach((peer) => {
       if (
         peer.id !== localPeer?.id &&
-        !config.HMS_ROLE_CONDITION.skipRole.includes(peer?.roleName)
+        !HMS_ROLE_CONDITION.skipRole.includes(peer?.roleName)
       ) {
         if (["host", "host-landscape"].includes(peer?.roleName)) {
           setHost(peer?.id);
           setPortrait(peer?.roleName === "host" ? true : false);
           isTrainerAvailable = true;
         } else if (
-          config.HMS_ROLE_CONDITION.smallScreenRole.includes(peer?.roleName)
+          HMS_ROLE_CONDITION.smallScreenRole.includes(peer?.roleName)
         ) {
           datas.push(peer?.id);
         }
@@ -131,7 +135,7 @@ export default function BotStreaming() {
 
           {host && !portrait && (
             <>
-            (<div id={styles.tilebot_stream} style={{ backgroundColor: 'white', height: '100vh' }}>
+            <div id={styles.tilebot_stream} style={{ backgroundColor: 'white', height: '100vh' }}>
                     {
                         host &&
                         <TileBot peerID={host} type={'MAX_SCREEN'} />
@@ -145,7 +149,7 @@ export default function BotStreaming() {
                             ))
                         }
                     </div>
-                </div>)
+                </div>
             </>
           )}
         </div>

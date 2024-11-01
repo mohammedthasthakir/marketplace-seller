@@ -1,6 +1,7 @@
 import { useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { objectToQuerystring, convertToFormData, parseJSON, checkStatus } from '../utils/common';
 import GlobalContext from '../contexts/global';
+import { API_PREFIX, API_URL } from '../../config/env';
 
 let prevContoller = null
 
@@ -49,7 +50,7 @@ const useHttp = () => {
         body
       }
 
-      const response = await fetch(`${config.API_URL}${config.API_PREFIX}${uri}${queryParams}`, { ...opts, signal })
+      const response = await fetch(`${API_URL}${API_PREFIX}${uri}${queryParams}`, { ...opts, signal })
         .then(checkStatus)
         .then(parseJSON)
       if (isMount.current)

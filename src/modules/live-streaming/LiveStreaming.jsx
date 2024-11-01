@@ -15,6 +15,7 @@ import SwiperCore, {
 
 import 'swiper/swiper-bundle.min.css'
 import 'swiper/swiper.min.css'
+import { APP_ACCESS_KEY, APP_SECRET, HMS_ROLE_CONDITION, ROLE } from '../../config/env';
 
 SwiperCore.use([Thumbs]);
 const queryParams = queryStringToJson(window.location.search);
@@ -29,7 +30,7 @@ export default function LiveStreaming() {
     const { request: apiRequest } = useHttp()
     const [host, setHost] = useState(null)
     const [guests, setGuests] = useState([])
-    const app_secret = config.APP_SECRET
+    const app_secret = APP_SECRET
     const [streamStarted, setStreamStarted] = useState(false)
     const hlsState = useHMSStore(selectHLSState)
     const [dialog, setDialog] = useState(false)
@@ -89,10 +90,10 @@ export default function LiveStreaming() {
     const onGeneratingTokenEndpoint = async () => {
         // const onCreatingTokenEndpoint = () => {
         const payload = {
-            access_key: config.APP_ACCESS_KEY, // App Access Key
+            access_key: APP_ACCESS_KEY, // App Access Key
             room_id: queryParams?.roomID || '621f67a67a9d04e28c60dcb2', // My room
             user_id: '1', // User ID assigned by you (different from 100ms' assigned id)
-            role: config.ROLE, //trainer-role-8075 trainer-role-3996
+            role: ROLE, //trainer-role-8075 trainer-role-3996
             type: 'app',
             version: 2
         };
@@ -116,7 +117,7 @@ export default function LiveStreaming() {
                 metaData: JSON.stringify({
                     userID: currentUser?.userID,
                     level: queryParams?.level || 8,
-                    role: config.ROLE,
+                    role: ROLE,
                     isHandRaised: false,
                     handRaisedTime: null,
                     pinnedPeers: [],
@@ -153,12 +154,12 @@ export default function LiveStreaming() {
         let datas = []
         let isTrainerAvailable = false
         peers.forEach((peer) => {
-            if (peer.id !== localPeer?.id && !config.HMS_ROLE_CONDITION.skipRole.includes(peer?.roleName)) {
-                if (config.HMS_ROLE_CONDITION.bigScreenRole === peer?.roleName) {
+            if (peer.id !== localPeer?.id && !HMS_ROLE_CONDITION.skipRole.includes(peer?.roleName)) {
+                if (HMS_ROLE_CONDITION.bigScreenRole === peer?.roleName) {
                     setHost(peer?.id)
                     isTrainerAvailable = true
                 }
-                else if (config.HMS_ROLE_CONDITION.smallScreenRole.includes(peer?.roleName)) {
+                else if (HMS_ROLE_CONDITION.smallScreenRole.includes(peer?.roleName)) {
                     datas.push(peer?.id)
                 }
                 if (!isTrainerAvailable)
