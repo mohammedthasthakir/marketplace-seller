@@ -1,6 +1,6 @@
 {
   "name": "hustle",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "dependencies": {
     "@100mslive/react-sdk": "^0.0.7",
