@@ -13,21 +13,7 @@ import GlobalContext from "../../shared/contexts/global";
 import jwt from "jsonwebtoken";
 import GuestTile from "./GuestTile";
 import HostTile from "./HostTile";
-import React, { useContext, useEffect, useState } from "react";
-import {
-  useHMSActions,
-  useHMSStore,
-  selectPeers,
-  selectLocalPeer,
-} from "@100mslive/react-sdk";
-import TileBot from "../../components/100ms/TileBot";
-import styles from "./BotStreaming.module.scss";
-import { queryStringToJson } from "../../shared/utils/common";
-import useHttp from "../../shared/hooks/http";
-import GlobalContext from "../../shared/contexts/global";
-import jwt from "jsonwebtoken";
-import GuestTile from "./GuestTile";
-import HostTile from "./HostTile";
+
 
 const queryParams = queryStringToJson(window.location.search);
 
