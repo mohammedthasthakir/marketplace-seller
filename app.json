@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "Partlane Seller",
+    "slug": "partlane-seller",
+    "scheme": "partlane-seller",
+    "version": "1.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/branding/app-icon.png",
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      ["expo-status-bar", { "style": "dark" }],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/branding/splash-icon.png",
+          "imageWidth": 256,
+          "resizeMode": "contain",
+          "backgroundColor": "#F4F7FB"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Partlane Seller to choose fictional product images for local demo records.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "requireFullScreen": false
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/branding/adaptive-icon.png",
+        "backgroundColor": "#061F42"
+      }
+    },
+    "web": { "bundler": "metro", "output": "single", "favicon": "./assets/branding/favicon.png" }
+  }
+}
